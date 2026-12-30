@@ -6,7 +6,7 @@ const estado = {
   vistaCliente: false,
   sesionAbierta: null,
   tokenCliente: "",
-  adminToken: sessionStorage.getItem("bitacora_admin_token") || "",
+  adminToken: (sessionStorage.getItem("bitacora_admin_token") || localStorage.getItem("bitacora_admin_token") || "") || "",
   devPreview: false,
   tabSugerencias: "received",
   ultimoPeriodo: null,
@@ -621,7 +621,7 @@ await cargarTodo();
   const lbl = document.getElementById("estadoAdminTokenBar");
   if (!input || !btnGuardar || !btnSalir || !lbl) return;
 
-  const clave = "admin_token";
+  const clave = "bitacora_admin_token";
   const actual = localStorage.getItem(clave) || "";
   if (typeof estado === "object" && estado !== null && actual) {
     estado.adminToken = actual;
@@ -631,7 +631,7 @@ await cargarTodo();
   btnGuardar.addEventListener("click", () => {
     const val = input.value.trim();
     if (!val) return;
-    localStorage.setItem(clave, val);
+    localStorage.setItem(clave, val); sessionStorage.setItem(clave, val);
     if (typeof estado === "object" && estado !== null) {
       estado.adminToken = val;
     }
@@ -641,7 +641,7 @@ await cargarTodo();
   });
 
   btnSalir.addEventListener("click", () => {
-    localStorage.removeItem(clave);
+    localStorage.removeItem(clave); sessionStorage.removeItem(clave);
     if (typeof estado === "object" && estado !== null) {
       estado.adminToken = "";
     }
@@ -649,3 +649,4 @@ await cargarTodo();
     location.reload();
   });
 })();
+

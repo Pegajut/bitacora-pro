@@ -1,233 +1,240 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BitÃ¡cora Pro</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="/css/theme.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitácora Pro · Panel del Ejecutor</title>
+  <link rel="stylesheet" href="/css/theme.css">
 </head>
 <body>
-<div id="indicadorModo" style="background:#1e3a8a;color:#eff6ff;padding:0.55rem 1rem;font-size:0.82rem;font-weight:700;display:flex;gap:0.6rem;align-items:center;justify-content:center;flex-wrap:wrap;">
-  <span>MODO: EJECUTOR</span>
-  <input id="inputAdminTokenBar" type="password" placeholder="ADMIN_TOKEN" style="padding:0.25rem 0.5rem;border-radius:4px;border:1px solid #93c5fd;color:#0f172a;font-size:0.78rem;width:180px;">
-  <button id="btnGuardarAdminTokenBar" type="button" style="padding:0.25rem 0.6rem;border-radius:4px;border:0;background:#2563eb;color:#fff;cursor:pointer;font-size:0.78rem;">Activar sesión</button>
-  <button id="btnLimpiarAdminTokenBar" type="button" style="padding:0.25rem 0.6rem;border-radius:4px;border:1px solid #93c5fd;background:transparent;color:#eff6ff;cursor:pointer;font-size:0.78rem;">Salir</button>
-  <span id="estadoAdminTokenBar" style="font-weight:400;opacity:0.9;"></span>
-</div>
-  <div class="contenedor">
-    <header class="encabezado">
+  <div id="indicadorModo" class="modo-banner modo-ejecutor">
+    <span>MODO: EJECUTOR</span>
+    <input id="inputAdminTokenBar" type="password" placeholder="Token de ejecutor (ADMIN_TOKEN)" autocomplete="off">
+    <button id="btnGuardarAdminTokenBar" type="button" class="btn-primario">Activar sesión</button>
+    <button id="btnLimpiarAdminTokenBar" type="button" class="btn-secundario">Salir</button>
+    <span id="estadoAdminTokenBar">Sin sesión activa</span>
+  </div>
+
+  <main class="contenedor">
+    <header class="cabecera">
       <div>
-        <h1 class="titulo">BitÃ¡cora Pro</h1>
-        <p id="subtituloProyecto" class="subtitulo">Selecciona o crea un proyecto para comenzar</p>
+        <h1>Bitácora Pro</h1>
+        <p id="subtituloProyecto" class="etiqueta">Selecciona o crea un proyecto para comenzar</p>
       </div>
-      <div class="controles-header">
-        <span id="cronometroVivo" class="badge">Sin sesiÃ³n activa</span>
-        <select id="selectorProyecto" class="campo" style="min-width: 220px;"></select>
-        <button id="btnModoVista" class="btn btn-secundario" type="button">Vista: Ejecutor</button>
-        <button id="btnTema" class="btn btn-secundario" type="button">Modo Claro</button>
+      <div class="acciones-fila">
+        <select id="selectorProyecto" aria-label="Selector de proyecto">
+          <option value="">Sin proyectos aún</option>
+        </select>
+        <button id="btnModoVista" type="button" class="btn-secundario">Vista: Ejecutor</button>
+        <button id="btnTema" type="button" class="btn-secundario">Tema</button>
       </div>
     </header>
 
-    <section id="panelPreviewQA" class="tarjeta oculto" style="margin-bottom: 1rem;">
-      <div class="fila" style="justify-content: space-between; align-items: center;">
-        <div>
-          <strong>Pruebas, acceso y vista del cliente</strong>
-          <div id="enlaceClienteTexto" class="etiqueta">Enlace del cliente disponible al seleccionar proyecto</div>
-        </div>
-        <div class="fila">
-          <button id="btnCopiarEnlace" class="btn btn-secundario" type="button">Copiar enlace</button>
-          <button id="btnRotarToken" class="btn btn-secundario" type="button">Rotar token</button>
-          <button id="btnAbrirPortal" class="btn btn-secundario" type="button">Abrir portal</button>
-          <button id="btnTogglePreview" class="btn btn-primario" type="button">Ver lado a lado</button>
-        </div>
-      </div>
-      <div id="marcoPreviewWrap" class="oculto" style="margin-top: 0.75rem;">
-        <iframe id="iframePreviewCliente" title="Vista previa del cliente" style="width: 100%; height: 520px; border: 1px solid var(--borde); border-radius: 12px; background: var(--fondo);"></iframe>
-      </div>
-    </section>
-
-    <section class="tarjeta" style="margin-bottom: 1rem;">
-      <div class="fila" style="justify-content: space-between; align-items: flex-end;">
-        <div class="fila" style="flex: 1; min-width: 260px;">
-          <div>
-            <label class="etiqueta" for="selectPeriodoTipo">Periodo</label>
-            <select id="selectPeriodoTipo" class="campo">
-              <option value="month">Mes</option>
-              <option value="week">Semana</option>
-              <option value="range">Rango de fechas</option>
-            </select>
-          </div>
-          <div id="grupoMes">
-            <label class="etiqueta" for="inputMes">Mes</label>
-            <input id="inputMes" type="month" class="campo" />
-          </div>
-          <div id="grupoSemana" class="oculto">
-            <label class="etiqueta" for="inputSemana">Semana</label>
-            <input id="inputSemana" type="week" class="campo" />
-          </div>
-          <div id="grupoRango" class="oculto fila">
-            <div>
-              <label class="etiqueta" for="filtroDesde">Desde</label>
-              <input id="filtroDesde" type="date" class="campo" />
-            </div>
-            <div>
-              <label class="etiqueta" for="filtroHasta">Hasta</label>
-              <input id="filtroHasta" type="date" class="campo" />
-            </div>
-          </div>
-        </div>
-        <div class="fila">
-          <div>
-            <label class="etiqueta" for="inputMetaHoras">Meta del periodo (h)</label>
-            <input id="inputMetaHoras" type="number" step="0.5" min="0" class="campo" style="width: 130px;" />
-          </div>
-          <button id="btnGuardarMeta" class="btn btn-primario" type="button">Guardar meta</button>
-        </div>
-      </div>
-      <div id="estadoMeta" class="etiqueta" style="margin-top: 0.5rem;"></div>
-      <div id="alertaUmbral" class="alerta oculto" style="margin-top: 0.5rem;"></div>
-    </section>
-
-    <section id="panelTokenCliente" class="tarjeta oculto" style="margin-bottom: 1rem;">
-      <strong>Acceso protegido por token</strong>
-      <div class="fila" style="margin-top: 0.5rem;">
-        <input id="inputTokenCliente" type="password" class="campo" placeholder="Token del cliente" />
-        <button id="btnValidarToken" class="btn btn-primario" type="button">Desbloquear</button>
-      </div>
-    </section>
-
-    <section class="grid-metricas">
-      <div id="cardMeta" class="tarjeta">
-        <div class="etiqueta">Meta del periodo</div>
-        <div id="metricaCupo" class="valor-metrica">0 h</div>
-      </div>
-      <div id="cardTotal" class="tarjeta">
-        <div class="etiqueta">Llevas trabajado</div>
-        <div id="metricaTotal" class="valor-metrica">0 h</div>
-      </div>
-      <div id="cardFaltantes" class="tarjeta">
-        <div class="etiqueta">Te faltan</div>
-        <div id="metricaFaltantes" class="valor-metrica texto-info">0 h</div>
-      </div>
-      <div id="cardExtras" class="tarjeta oculto">
-        <div class="etiqueta">Horas extras</div>
-        <div id="metricaExtras" class="valor-metrica texto-alerta">0 h</div>
-      </div>
-    </section>
-
+    <div id="alertaUmbral" class="alerta oculto"></div>
     <div id="avisoReclasificacion" class="alerta oculto"></div>
+    <div id="avisoReintentoEntrega" class="alerta oculto"></div>
+
+    <section class="tarjeta">
+      <div class="filtros-grid">
+        <div class="campo">
+          <label for="selectPeriodoTipo">Periodo</label>
+          <select id="selectPeriodoTipo">
+            <option value="month">Mes</option>
+            <option value="week">Semana</option>
+            <option value="range">Rango</option>
+          </select>
+        </div>
+
+        <div id="grupoMes" class="campo">
+          <label for="inputMes">Mes</label>
+          <input id="inputMes" type="month">
+        </div>
+
+        <div id="grupoSemana" class="campo oculto">
+          <label for="inputSemana">Semana</label>
+          <input id="inputSemana" type="week">
+        </div>
+
+        <div id="grupoRango" class="campo oculto">
+          <label for="filtroDesde">Desde</label>
+          <input id="filtroDesde" type="date">
+          <label for="filtroHasta">Hasta</label>
+          <input id="filtroHasta" type="date">
+        </div>
+
+        <div class="campo">
+          <label for="inputMetaHoras">Meta del periodo (h)</label>
+          <input id="inputMetaHoras" type="number" step="0.5" min="0" placeholder="Ej. 40">
+        </div>
+
+        <div class="acciones-fila">
+          <button id="btnGuardarMeta" type="button" class="btn-primario">Guardar meta</button>
+          <span id="estadoMeta" class="etiqueta"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="metricas-grid">
+      <article id="cardMeta" class="tarjeta metrica">
+        <span>Meta del periodo</span>
+        <strong id="metricaCupo">0 h</strong>
+      </article>
+      <article id="cardTotal" class="tarjeta metrica">
+        <span>Llevas trabajado</span>
+        <strong id="metricaTotal">0 h</strong>
+      </article>
+      <article id="cardFaltantes" class="tarjeta metrica">
+        <span>Te faltan</span>
+        <strong id="metricaFaltantes">0 h</strong>
+      </article>
+      <article id="cardExtras" class="tarjeta metrica">
+        <span>Horas extra</span>
+        <strong id="metricaExtras">0 h</strong>
+      </article>
+    </section>
 
     <div id="panelEjecutor" class="grid-dos">
       <section class="tarjeta">
         <h2>Crear proyecto y meta inicial</h2>
-        <div class="columna">
-          <input id="projNombre" type="text" class="campo" placeholder="Nombre del proyecto" />
-          <textarea id="projDescripcion" class="campo" rows="2" placeholder="DescripciÃ³n y alcance aproximado"></textarea>
-          <div class="fila">
-            <select id="projAcceso" class="campo">
-              <option value="link_only">Solo enlace</option>
-              <option value="link_and_token">Enlace + token</option>
-            </select>
-            <input id="projCupo" type="number" step="0.5" min="0" value="50" class="campo" placeholder="Horas objetivo" />
+        <div class="formulario">
+          <label for="projNombre">Nombre del proyecto</label>
+          <input id="projNombre" type="text" placeholder="Ej. Rediseño web">
+
+          <label for="projDescripcion">Descripción y alcance aproximado</label>
+          <textarea id="projDescripcion" rows="2" placeholder="Descripción breve"></textarea>
+
+          <label for="projAcceso">Acceso del portal del cliente</label>
+          <select id="projAcceso">
+            <option value="link_only">Solo enlace</option>
+            <option value="link_and_token">Enlace y token</option>
+          </select>
+
+          <label for="projToken">Token de cliente (opcional)</label>
+          <input id="projToken" type="text" placeholder="Se genera si queda vacío">
+
+          <label for="projCupo">Meta inicial (horas)</label>
+          <input id="projCupo" type="number" step="0.5" min="0" value="36">
+
+          <button id="btnCrearProyecto" type="button" class="btn-primario">Crear proyecto</button>
+          <div id="resultadoProyecto" class="resultado-box"></div>
+        </div>
+
+        <hr class="divisor">
+
+        <h3>Enlace y acceso del cliente</h3>
+        <div class="acciones-fila">
+          <span id="enlaceClienteTexto" class="etiqueta">Sin enlace generado</span>
+          <button id="btnCopiarEnlace" type="button" class="btn-secundario">Copiar enlace</button>
+          <button id="btnAbrirPortal" type="button" class="btn-secundario">Abrir portal</button>
+          <button id="btnTogglePreview" type="button" class="btn-secundario">Vista previa QA</button>
+        </div>
+
+        <div id="panelTokenCliente" class="formulario oculto">
+          <label for="inputTokenCliente">Token del cliente</label>
+          <input id="inputTokenCliente" type="text">
+          <div class="acciones-fila">
+            <button id="btnValidarToken" type="button" class="btn-secundario">Validar token</button>
+            <button id="btnRotarToken" type="button" class="btn-secundario">Rotar token</button>
           </div>
-          <input id="projToken" type="text" class="campo oculto" placeholder="Token opcional (si no, se genera)" />
-          <button id="btnCrearProyecto" class="btn btn-primario" type="button">Crear proyecto</button>
-          <div id="resultadoProyecto" class="etiqueta"></div>
+        </div>
+
+        <div id="panelPreviewQA" class="oculto">
+          <div id="marcoPreviewWrap">
+            <iframe id="iframePreviewCliente" title="Vista previa del portal del cliente"></iframe>
+          </div>
         </div>
       </section>
 
       <section class="tarjeta">
-        <h2>CronÃ³metro, bloque manual y ajuste</h2>
-        <div class="columna">
-          <input id="logResumen" type="text" class="campo" placeholder="Â¿QuÃ© estÃ¡s haciendo o hiciste?" />
-          <input id="logComentario" type="text" class="campo" placeholder="Comentario o nota para el cliente" />
-          <div class="fila">
-            <button id="btnIniciar" class="btn btn-primario" type="button">Iniciar sesiÃ³n</button>
-            <button id="btnDetener" class="btn btn-secundario" type="button">Finalizar sesiÃ³n</button>
+        <h2>Cronómetro, bloque manual y ajuste</h2>
+        <div class="formulario">
+          <label for="logResumen">¿Qué estás haciendo o hiciste?</label>
+          <input id="logResumen" type="text" placeholder="Resumen de la sesión">
+
+          <label for="logComentario">Comentario o nota para el cliente</label>
+          <input id="logComentario" type="text" placeholder="Detalle visible en bitácora">
+
+          <div class="acciones-fila">
+            <strong id="cronometroVivo">00:00:00</strong>
+            <button id="btnIniciar" type="button" class="btn-primario">Iniciar sesión</button>
+            <button id="btnDetener" type="button" class="btn-secundario">Finalizar sesión</button>
           </div>
-          <div class="fila">
-            <input id="manualHoras" type="number" step="0.25" min="0.25" class="campo" placeholder="Horas manuales (ej. 1.5)" />
-            <button id="btnAgregarManual" class="btn btn-secundario" type="button">Agregar bloque</button>
-          </div>
-          <hr class="divisor" />
-          <div class="fila">
-            <input id="inputNuevoCupo" type="number" step="0.5" min="0" class="campo" placeholder="Nuevo objetivo (h)" />
-            <input id="inputRazonCupo" type="text" class="campo" placeholder="Motivo del cambio" />
-          </div>
-          <label class="fila etiqueta">
-            <input id="checkAprobadoCliente" type="checkbox" />
+
+          <label for="manualHoras">Horas manuales (ej. 1.5)</label>
+          <input id="manualHoras" type="number" step="0.25" min="0" placeholder="1.5">
+          <button id="btnAgregarManual" type="button" class="btn-secundario">Agregar bloque</button>
+
+          <hr class="divisor">
+
+          <h3>Ajuste de meta</h3>
+          <label for="inputNuevoCupo">Nuevo objetivo (h)</label>
+          <input id="inputNuevoCupo" type="number" step="0.5" min="0">
+
+          <label for="inputRazonCupo">Motivo del cambio</label>
+          <input id="inputRazonCupo" type="text">
+
+          <label class="check-fila">
+            <input id="checkAprobadoCliente" type="checkbox">
             <span>Aprobado por el cliente</span>
           </label>
-          <button id="btnActualizarCupo" class="btn btn-secundario" type="button">Guardar ajuste</button>
-          <button id="btnToggleHistorial" class="btn btn-secundario" type="button">Ver historial de metas</button>
-          <div id="listaHistorialMetas" class="columna oculto"></div>
+
+          <div class="acciones-fila">
+            <button id="btnActualizarCupo" type="button" class="btn-primario">Guardar ajuste</button>
+            <button id="btnToggleHistorial" type="button" class="btn-secundario">Ver historial de metas</button>
+          </div>
+          <div id="listaHistorialMetas" class="lista-sug oculto"></div>
         </div>
       </section>
     </div>
 
-    <section class="tarjeta" style="margin-top: 1rem;">
-      <div class="fila" style="justify-content: space-between; margin-bottom: 0.75rem;">
-        <h2 style="margin: 0;">Diario de trabajo</h2>
-        <div class="fila">
-          <input id="buscarLogs" type="text" class="campo" placeholder="Buscar actividad..." style="width: 200px;" />
-          <button id="btnExportarCsv" class="btn btn-secundario" type="button">Exportar CSV</button>
-          <button id="btnFiltrar" class="btn btn-secundario" type="button">Actualizar</button>
+    <section class="tarjeta">
+      <div class="cabecera-seccion">
+        <h2>Registros de tiempo</h2>
+        <div class="acciones-fila">
+          <input id="buscarLogs" type="search" placeholder="Buscar en registros...">
+          <button id="btnFiltrar" type="button" class="btn-secundario">Filtrar</button>
+          <button id="btnExportarCsv" type="button" class="btn-secundario">Exportar CSV</button>
         </div>
       </div>
-      <div class="tabla-wrap">
-        <table class="tabla">
-          <thead>
-            <tr>
-              <th>Inicio</th>
-              <th>Fin</th>
-              <th>DuraciÃ³n</th>
-              <th>Resumen</th>
-              <th>Comentario</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="tablaLogs"></tbody>
-        </table>
-      </div>
+      <div id="tablaLogs" class="tabla-wrap"></div>
     </section>
 
-    <section class="tarjeta" style="margin-top: 1rem;">
-      <div class="fila" style="justify-content: space-between; margin-bottom: 0.75rem;">
-        <h2 style="margin: 0;">Sugerencias y propuestas</h2>
-        <div class="fila">
-          <button id="tabRecibidas" class="btn btn-primario" type="button">Recibidas</button>
-          <button id="tabEnviadas" class="btn btn-secundario" type="button">Enviadas</button>
-        </div>
+    <section class="tarjeta">
+      <h2>Comunicación con el cliente (Ejecutor)</h2>
+      <div class="tabs-fila">
+        <button id="tabRecibidas" type="button" class="btn-primario">Recibidas del cliente</button>
+        <button id="tabEnviadas" type="button" class="btn-secundario">Enviadas al cliente</button>
       </div>
 
-      <div id="formSugCliente" class="columna" style="margin-bottom: 0.75rem;">
-        <div class="fila">
-          <input id="sugAutor" type="text" class="campo" placeholder="Nombre del cliente" />
-          <input id="sugTitulo" type="text" class="campo" placeholder="TÃ­tulo" />
-        </div>
-        <textarea id="sugDescripcion" class="campo" rows="2" placeholder="Describe la sugerencia"></textarea>
-        <button id="btnEnviarSugerencia" class="btn btn-primario" type="button">Registrar sugerencia del cliente</button>
+      <form id="formSugEjecutor" class="formulario">
+        <label for="propTitulo">Asunto de la propuesta o comentario</label>
+        <input id="propTitulo" type="text" placeholder="Ej. Avance del sprint 1">
+
+        <label for="propDescripcion">Mensaje para el cliente</label>
+        <textarea id="propDescripcion" rows="3" placeholder="Escribe la actualización o propuesta..."></textarea>
+
+        <label class="check-fila">
+          <input id="checkSimularFallo" type="checkbox">
+          <span>Simular fallo de entrega (QA)</span>
+        </label>
+
+        <button id="btnEnviarPropuesta" type="button" class="btn-primario">Enviar al cliente</button>
+      </form>
+
+      <!-- Formulario oculto solo por compatibilidad de referencia de rol; no expone envío de cliente en Ejecutor -->
+      <div id="formSugCliente" class="oculto" aria-hidden="true">
+        <input id="sugAutor" type="hidden">
+        <input id="sugTitulo" type="hidden">
+        <textarea id="sugDescripcion" class="oculto"></textarea>
+        <button id="btnEnviarSugerencia" type="button" class="oculto"></button>
       </div>
 
-      <div id="formSugEjecutor" class="columna oculto" style="margin-bottom: 0.75rem;">
-        <div class="fila">
-          <input id="propTitulo" type="text" class="campo" placeholder="TÃ­tulo de tu propuesta para el cliente" />
-          <label class="fila etiqueta">
-            <input id="checkSimularFallo" type="checkbox" />
-            <span>Simular fallo de entrega</span>
-          </label>
-        </div>
-        <textarea id="propDescripcion" class="campo" rows="2" placeholder="Detalle o recomendaciÃ³n para el cliente"></textarea>
-        <button id="btnEnviarPropuesta" class="btn btn-primario" type="button">Enviar sugerencia al cliente</button>
-      </div>
-
-      <div id="avisoReintentoEntrega" class="alerta oculto" style="margin-bottom: 0.75rem;"></div>
-      <div id="listaSugerencias" class="columna"></div>
+      <div id="listaSugerencias" class="lista-sug"></div>
     </section>
-  </div>
+  </main>
 
-  <script type="module" src="/js/app.js"></script>
+  <script src="/js/notify.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/app.js"></script>
 </body>
 </html>
-
