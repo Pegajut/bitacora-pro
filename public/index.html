@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitácora Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/theme.css" />
+</head>
+<body>
+  <div class="contenedor">
+    <header class="encabezado">
+      <div>
+        <h1 class="titulo">Bitácora Pro</h1>
+        <p id="subtituloProyecto" class="subtitulo">Selecciona o crea un proyecto para comenzar</p>
+      </div>
+      <div class="controles-header">
+        <span id="cronometroVivo" class="badge">Sin sesión activa</span>
+        <select id="selectorProyecto" class="campo" style="min-width: 220px;"></select>
+        <button id="btnModoVista" class="btn btn-secundario" type="button">Vista: Ejecutor</button>
+        <button id="btnTema" class="btn btn-secundario" type="button">Modo Claro</button>
+      </div>
+    </header>
+
+    <section id="panelPreviewQA" class="tarjeta oculto" style="margin-bottom: 1rem;">
+      <div class="fila" style="justify-content: space-between; align-items: center;">
+        <div>
+          <strong>Pruebas, acceso y vista del cliente</strong>
+          <div id="enlaceClienteTexto" class="etiqueta">Enlace del cliente disponible al seleccionar proyecto</div>
+        </div>
+        <div class="fila">
+          <button id="btnCopiarEnlace" class="btn btn-secundario" type="button">Copiar enlace</button>
+          <button id="btnRotarToken" class="btn btn-secundario" type="button">Rotar token</button>
+          <button id="btnAbrirPortal" class="btn btn-secundario" type="button">Abrir portal</button>
+          <button id="btnTogglePreview" class="btn btn-primario" type="button">Ver lado a lado</button>
+        </div>
+      </div>
+      <div id="marcoPreviewWrap" class="oculto" style="margin-top: 0.75rem;">
+        <iframe id="iframePreviewCliente" title="Vista previa del cliente" style="width: 100%; height: 520px; border: 1px solid var(--borde); border-radius: 12px; background: var(--fondo);"></iframe>
+      </div>
+    </section>
+
+    <section class="tarjeta" style="margin-bottom: 1rem;">
+      <div class="fila" style="justify-content: space-between; align-items: flex-end;">
+        <div class="fila" style="flex: 1; min-width: 260px;">
+          <div>
+            <label class="etiqueta" for="selectPeriodoTipo">Periodo</label>
+            <select id="selectPeriodoTipo" class="campo">
+              <option value="month">Mes</option>
+              <option value="week">Semana</option>
+              <option value="range">Rango de fechas</option>
+            </select>
+          </div>
+          <div id="grupoMes">
+            <label class="etiqueta" for="inputMes">Mes</label>
+            <input id="inputMes" type="month" class="campo" />
+          </div>
+          <div id="grupoSemana" class="oculto">
+            <label class="etiqueta" for="inputSemana">Semana</label>
+            <input id="inputSemana" type="week" class="campo" />
+          </div>
+          <div id="grupoRango" class="oculto fila">
+            <div>
+              <label class="etiqueta" for="filtroDesde">Desde</label>
+              <input id="filtroDesde" type="date" class="campo" />
+            </div>
+            <div>
+              <label class="etiqueta" for="filtroHasta">Hasta</label>
+              <input id="filtroHasta" type="date" class="campo" />
+            </div>
+          </div>
+        </div>
+        <div class="fila">
+          <div>
+            <label class="etiqueta" for="inputMetaHoras">Meta del periodo (h)</label>
+            <input id="inputMetaHoras" type="number" step="0.5" min="0" class="campo" style="width: 130px;" />
+          </div>
+          <button id="btnGuardarMeta" class="btn btn-primario" type="button">Guardar meta</button>
+        </div>
+      </div>
+      <div id="estadoMeta" class="etiqueta" style="margin-top: 0.5rem;"></div>
+      <div id="alertaUmbral" class="alerta oculto" style="margin-top: 0.5rem;"></div>
+    </section>
+
+    <section id="panelTokenCliente" class="tarjeta oculto" style="margin-bottom: 1rem;">
+      <strong>Acceso protegido por token</strong>
+      <div class="fila" style="margin-top: 0.5rem;">
+        <input id="inputTokenCliente" type="password" class="campo" placeholder="Token del cliente" />
+        <button id="btnValidarToken" class="btn btn-primario" type="button">Desbloquear</button>
+      </div>
+    </section>
+
+    <section class="grid-metricas">
+      <div id="cardMeta" class="tarjeta">
+        <div class="etiqueta">Meta del periodo</div>
+        <div id="metricaCupo" class="valor-metrica">0 h</div>
+      </div>
+      <div id="cardTotal" class="tarjeta">
+        <div class="etiqueta">Llevas trabajado</div>
+        <div id="metricaTotal" class="valor-metrica">0 h</div>
+      </div>
+      <div id="cardFaltantes" class="tarjeta">
+        <div class="etiqueta">Te faltan</div>
+        <div id="metricaFaltantes" class="valor-metrica texto-info">0 h</div>
+      </div>
+      <div id="cardExtras" class="tarjeta oculto">
+        <div class="etiqueta">Horas extras</div>
+        <div id="metricaExtras" class="valor-metrica texto-alerta">0 h</div>
+      </div>
+    </section>
+
+    <div id="avisoReclasificacion" class="alerta oculto"></div>
+
+    <div id="panelEjecutor" class="grid-dos">
+      <section class="tarjeta">
+        <h2>Crear proyecto y meta inicial</h2>
+        <div class="columna">
+          <input id="projNombre" type="text" class="campo" placeholder="Nombre del proyecto" />
+          <textarea id="projDescripcion" class="campo" rows="2" placeholder="Descripción y alcance aproximado"></textarea>
+          <div class="fila">
+            <select id="projAcceso" class="campo">
+              <option value="link_only">Solo enlace</option>
+              <option value="link_and_token">Enlace + token</option>
+            </select>
+            <input id="projCupo" type="number" step="0.5" min="0" value="50" class="campo" placeholder="Horas objetivo" />
+          </div>
+          <input id="projToken" type="text" class="campo oculto" placeholder="Token opcional (si no, se genera)" />
+          <button id="btnCrearProyecto" class="btn btn-primario" type="button">Crear proyecto</button>
+          <div id="resultadoProyecto" class="etiqueta"></div>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Cronómetro, bloque manual y ajuste</h2>
+        <div class="columna">
+          <input id="logResumen" type="text" class="campo" placeholder="¿Qué estás haciendo o hiciste?" />
+          <input id="logComentario" type="text" class="campo" placeholder="Comentario o nota para el cliente" />
+          <div class="fila">
+            <button id="btnIniciar" class="btn btn-primario" type="button">Iniciar sesión</button>
+            <button id="btnDetener" class="btn btn-secundario" type="button">Finalizar sesión</button>
+          </div>
+          <div class="fila">
+            <input id="manualHoras" type="number" step="0.25" min="0.25" class="campo" placeholder="Horas manuales (ej. 1.5)" />
+            <button id="btnAgregarManual" class="btn btn-secundario" type="button">Agregar bloque</button>
+          </div>
+          <hr class="divisor" />
+          <div class="fila">
+            <input id="inputNuevoCupo" type="number" step="0.5" min="0" class="campo" placeholder="Nuevo objetivo (h)" />
+            <input id="inputRazonCupo" type="text" class="campo" placeholder="Motivo del cambio" />
+          </div>
+          <label class="fila etiqueta">
+            <input id="checkAprobadoCliente" type="checkbox" />
+            <span>Aprobado por el cliente</span>
+          </label>
+          <button id="btnActualizarCupo" class="btn btn-secundario" type="button">Guardar ajuste</button>
+          <button id="btnToggleHistorial" class="btn btn-secundario" type="button">Ver historial de metas</button>
+          <div id="listaHistorialMetas" class="columna oculto"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="tarjeta" style="margin-top: 1rem;">
+      <div class="fila" style="justify-content: space-between; margin-bottom: 0.75rem;">
+        <h2 style="margin: 0;">Diario de trabajo</h2>
+        <div class="fila">
+          <input id="buscarLogs" type="text" class="campo" placeholder="Buscar actividad..." style="width: 200px;" />
+          <button id="btnExportarCsv" class="btn btn-secundario" type="button">Exportar CSV</button>
+          <button id="btnFiltrar" class="btn btn-secundario" type="button">Actualizar</button>
+        </div>
+      </div>
+      <div class="tabla-wrap">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Inicio</th>
+              <th>Fin</th>
+              <th>Duración</th>
+              <th>Resumen</th>
+              <th>Comentario</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaLogs"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tarjeta" style="margin-top: 1rem;">
+      <div class="fila" style="justify-content: space-between; margin-bottom: 0.75rem;">
+        <h2 style="margin: 0;">Sugerencias y propuestas</h2>
+        <div class="fila">
+          <button id="tabRecibidas" class="btn btn-primario" type="button">Recibidas</button>
+          <button id="tabEnviadas" class="btn btn-secundario" type="button">Enviadas</button>
+        </div>
+      </div>
+
+      <div id="formSugCliente" class="columna" style="margin-bottom: 0.75rem;">
+        <div class="fila">
+          <input id="sugAutor" type="text" class="campo" placeholder="Nombre del cliente" />
+          <input id="sugTitulo" type="text" class="campo" placeholder="Título" />
+        </div>
+        <textarea id="sugDescripcion" class="campo" rows="2" placeholder="Describe la sugerencia"></textarea>
+        <button id="btnEnviarSugerencia" class="btn btn-primario" type="button">Registrar sugerencia del cliente</button>
+      </div>
+
+      <div id="formSugEjecutor" class="columna oculto" style="margin-bottom: 0.75rem;">
+        <div class="fila">
+          <input id="propTitulo" type="text" class="campo" placeholder="Título de tu propuesta para el cliente" />
+          <label class="fila etiqueta">
+            <input id="checkSimularFallo" type="checkbox" />
+            <span>Simular fallo de entrega</span>
+          </label>
+        </div>
+        <textarea id="propDescripcion" class="campo" rows="2" placeholder="Detalle o recomendación para el cliente"></textarea>
+        <button id="btnEnviarPropuesta" class="btn btn-primario" type="button">Enviar sugerencia al cliente</button>
+      </div>
+
+      <div id="avisoReintentoEntrega" class="alerta oculto" style="margin-bottom: 0.75rem;"></div>
+      <div id="listaSugerencias" class="columna"></div>
+    </section>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitácora Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/theme.css" />
+</head>
+<body>
+  <div class="contenedor">
+    <header class="encabezado">
+      <div>
+        <span class="badge">Cliente</span>
+        <h1 id="tituloCliente" class="titulo" style="margin-top: 0.35rem;">Bitácora Pro</h1>
+        <p id="subtituloCliente" class="subtitulo">Cargando información del proyecto...</p>
+      </div>
+      <div class="controles-header">
+        <button id="btnTemaCliente" class="btn btn-secundario" type="button">Modo Claro</button>
+      </div>
+    </header>
+
+    <section id="bloqueTokenCliente" class="tarjeta oculto" style="margin-bottom: 1rem;">
+      <strong>Acceso protegido</strong>
+      <div class="fila" style="margin-top: 0.5rem;">
+        <input id="inputTokenPortal" type="password" class="campo" placeholder="Código de acceso" />
+        <button id="btnEntrarPortal" class="btn btn-primario" type="button">Ingresar</button>
+      </div>
+      <div id="errorTokenPortal" class="etiqueta texto-alerta" style="margin-top: 0.4rem;"></div>
+    </section>
+
+    <section class="tarjeta" style="margin-bottom: 1rem;">
+      <div class="fila" style="justify-content: space-between; align-items: flex-end;">
+        <div class="fila">
+          <div>
+            <label class="etiqueta" for="tipoPeriodoCliente">Periodo</label>
+            <select id="tipoPeriodoCliente" class="campo">
+              <option value="month">Mes</option>
+              <option value="week">Semana</option>
+              <option value="range">Rango de fechas</option>
+            </select>
+          </div>
+          <div id="wrapMesCliente">
+            <label class="etiqueta" for="mesCliente">Mes</label>
+            <input id="mesCliente" type="month" class="campo" />
+          </div>
+          <div id="wrapSemanaCliente" class="oculto">
+            <label class="etiqueta" for="semanaCliente">Semana</label>
+            <input id="semanaCliente" type="week" class="campo" />
+          </div>
+          <div id="wrapRangoCliente" class="oculto fila">
+            <div>
+              <label class="etiqueta" for="desdeCliente">Desde</label>
+              <input id="desdeCliente" type="date" class="campo" />
+            </div>
+            <div>
+              <label class="etiqueta" for="hastaCliente">Hasta</label>
+              <input id="hastaCliente" type="date" class="campo" />
+            </div>
+          </div>
+        </div>
+        <div id="estadoPeriodoCliente" class="etiqueta"></div>
+      </div>
+    </section>
+
+    <section class="grid-metricas">
+      <div id="cardMetaCliente" class="tarjeta">
+        <div class="etiqueta">Horas acordadas</div>
+        <div id="cMeta" class="valor-metrica">0 h</div>
+      </div>
+      <div id="cardTotalCliente" class="tarjeta">
+        <div class="etiqueta">Horas registradas</div>
+        <div id="cTotal" class="valor-metrica">0 h</div>
+      </div>
+      <div id="cardPendienteCliente" class="tarjeta">
+        <div class="etiqueta">Saldo pendiente</div>
+        <div id="cFaltan" class="valor-metrica texto-info">0 h</div>
+      </div>
+      <div id="cardExtrasCliente" class="tarjeta oculto">
+        <div class="etiqueta">Horas adicionales</div>
+        <div id="cExtras" class="valor-metrica texto-alerta">0 h</div>
+      </div>
+    </section>
+
+    <section class="tarjeta" style="margin-top: 1rem;">
+      <h2>Bitácora de avance</h2>
+      <div class="tabla-wrap">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Inicio</th>
+              <th>Fin</th>
+              <th>Duración</th>
+              <th>Actividad</th>
+              <th>Observación</th>
+            </tr>
+          </thead>
+          <tbody id="tablaCliente"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tarjeta" style="margin-top: 1rem;">
+      <div class="fila" style="justify-content: space-between; margin-bottom: 0.75rem;">
+        <h2 style="margin: 0;">Sugerencias</h2>
+        <div class="fila">
+          <button id="tabRecibidasCliente" class="btn btn-secundario" type="button">Recibidas</button>
+          <button id="tabEnviadasCliente" class="btn btn-primario" type="button">Enviadas</button>
+        </div>
+      </div>
+
+      <div id="formNuevaEnviadaCliente" class="columna" style="margin-bottom: 0.75rem;">
+        <div class="fila">
+          <input id="autorCliente" type="text" class="campo" placeholder="Nombre" />
+          <input id="tituloSugCliente" type="text" class="campo" placeholder="Asunto" />
+        </div>
+        <textarea id="descSugCliente" class="campo" rows="2" placeholder="Escribe tu sugerencia"></textarea>
+        <button id="btnEnviarSugCliente" class="btn btn-primario" type="button">Enviar</button>
+      </div>
+
+      <div id="listaSugCliente" class="columna"></div>
+    </section>
+  </div>
+
+  <script type="module" src="/js/cliente.js"></script>
+</body>
+</html>
