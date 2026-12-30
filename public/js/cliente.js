@@ -1,116 +1,127 @@
-﻿let todasLasSugerencias = [];
-let filtroActual = 'todas';
+﻿const API_URL = '/api/suggestions';
 
-const formSug = document.getElementById('form-sugerencia');
-const listaSug = document.getElementById('lista-sugerencias');
-const filtrosContainer = document.getElementById('filtros-sugerencias');
+const tabsEl = document.getElementById('tabsCliente');
+const formEl = document.getElementById('formNuevaEnviadaCliente');
+const listaEl = document.getElementById('listaSugCliente');
 
-const API_URL = '/api/suggestions';
+const autorEl = document.getElementById('autorCliente');
+const tituloEl = document.getElementById('tituloSugCliente');
+const descEl = document.getElementById('descSugCliente');
+const btnEnviarEl = document.getElementById('btnEnviarSugCliente');
 
-async function cargarSugerencias() {
-  try {
-    const res = await fetch(API_URL);
-    if (!res.ok) throw new Error('No se pudieron cargar las sugerencias');
-    todasLasSugerencias = await res.json();
-    renderizarSugerencias();
-  } catch (err) {
-    listaSug.innerHTML = `<p style="color:#b91c1c;">Error cargando los mensajes.</p>`;
-    console.error(err);
-  }
-}
+let items = [];
+let tabActual = 'enviar';
 
-function esDelCliente(item) {
-  const rol = (item.author_role || item.sender || item.origin || 'cliente').toLowerCase();
+function esEnviada(item) {
+  const rol = String(item.author_role || item.sender || item.origin || 'cliente').toLowerCase();
   return rol === 'cliente' || rol === 'client';
 }
 
-function estaRespondida(item) {
-  return Boolean((item.reply || item.response || '').trim());
+function estadoTexto(item) {
+  const s = String(item.status || '').toLowerCase();
+  if (String(item.reply || item.response || '').trim() || ['replied', 'answered', 'contestada'].includes(s)) {
+    return 'Contestada';
+  }
+  if (['reviewed', 'revisada'].includes(s)) return 'Revisada';
+  if (['received', 'recibida'].includes(s)) return 'Recibida';
+  return 'Enviada';
 }
 
-function renderizarSugerencias() {
-  const filtradas = todasLasSugerencias.filter((item) => {
-    if (filtroActual === 'cliente') return esDelCliente(item);
-    if (filtroActual === 'admin') return !esDelCliente(item);
-    if (filtroActual === 'respondidas') return estaRespondida(item);
-    return true;
+function setTab(tab) {
+  tabActual = tab;
+  tabsEl?.querySelectorAll('button[data-tab]').forEach((btn) => {
+    const activa = btn.dataset.tab === tab;
+    btn.classList.toggle('btn-primario', activa);
+    btn.classList.toggle('btn-secundario', !activa);
   });
 
-  if (filtradas.length === 0) {
-    listaSug.innerHTML = `<p style="color:#6b7280;">No hay elementos en esta vista.</p>`;
+  const esEnvio = tab === 'enviar';
+  formEl?.classList.toggle('oculto', !esEnvio);
+  listaEl?.classList.toggle('oculto', esEnvio);
+
+  if (!esEnvio) renderLista();
+}
+
+async function cargarItems() {
+  try {
+    const res = await fetch(API_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    items = Array.isArray(data) ? data : (data.items || data.suggestions || []);
+    if (tabActual !== 'enviar') renderLista();
+  } catch (err) {
+    console.error(err);
+    if (listaEl) listaEl.innerHTML = '<p class="etiqueta texto-alerta">No se pudieron cargar los registros.</p>';
+  }
+}
+
+function renderLista() {
+  if (!listaEl) return;
+  const filtrados = items.filter((item) =>
+    tabActual === 'enviadas' ? esEnviada(item) : !esEnviada(item)
+  );
+
+  if (!filtrados.length) {
+    listaEl.innerHTML = '<p class="etiqueta">Sin registros.</p>';
     return;
   }
 
-  listaSug.innerHTML = filtradas
+  listaEl.innerHTML = filtrados
     .map((item) => {
-      const delCliente = esDelCliente(item);
-      const respondida = estaRespondida(item);
-      const fecha = item.created_at
-        ? new Date(item.created_at).toLocaleDateString('es-CO')
-        : '';
+      const fecha = item.created_at ? new Date(item.created_at).toLocaleDateString('es-CO') : '';
+      const respuesta = String(item.reply || item.response || '').trim();
+      const origen = tabActual === 'enviadas' ? 'Enviado' : 'Recibido';
 
       return `
         <article class="sug-card">
           <div class="sug-meta">
-            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
-              <span class="sug-badge ${delCliente ? 'cliente' : 'admin'}">
-                ${delCliente ? 'Enviada por ti' : 'Enviada por el equipo'}
-              </span>
-              ${respondida ? '<span class="sug-badge respondida">Respondida</span>' : ''}
-              <span>• ${item.type || 'sugerencia'}</span>
-            </div>
+            <span>${origen} · ${estadoTexto(item)}</span>
             <span>${fecha}</span>
           </div>
-
-          ${item.title ? `<strong style="display:block; margin-bottom:0.25rem;">${item.title}</strong>` : ''}
-          <p style="margin:0; color:#1f2937; white-space:pre-line;">${item.message || item.content || ''}</p>
-
-          ${
-            respondida
-              ? `<div class="sug-respuesta">
-                   <strong style="display:block; font-size:0.8rem; color:#166534; margin-bottom:0.2rem;">Respuesta:</strong>
-                   <span>${item.reply || item.response}</span>
-                 </div>`
-              : ''
-          }
+          ${item.title ? `<strong>${item.title}</strong>` : ''}
+          <p style="margin:0.25rem 0 0;white-space:pre-line;">${item.message || item.content || ''}</p>
+          ${respuesta ? `<div class="sug-respuesta">${respuesta}</div>` : ''}
         </article>
       `;
     })
     .join('');
 }
 
-filtrosContainer?.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-filtro]');
+tabsEl?.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-tab]');
   if (!btn) return;
-  filtroActual = btn.dataset.filtro;
-
-  filtrosContainer.querySelectorAll('.filtro-btn').forEach((b) => b.classList.remove('activo'));
-  btn.classList.add('activo');
-  renderizarSugerencias();
+  setTab(btn.dataset.tab);
 });
 
-formSug?.addEventListener('submit', async (e) => {
-  e.preventDefault();
+btnEnviarEl?.addEventListener('click', async () => {
   const payload = {
-    type: document.getElementById('sug-tipo').value,
-    title: document.getElementById('sug-titulo').value.trim(),
-    message: document.getElementById('sug-mensaje').value.trim(),
+    author_name: autorEl?.value.trim() || 'Cliente',
+    title: tituloEl?.value.trim() || '',
+    message: descEl?.value.trim() || '',
     author_role: 'cliente',
   };
 
+  if (!payload.title || !payload.message) return;
+
+  btnEnviarEl.disabled = true;
   try {
     const res = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-    if (!res.ok) throw new Error('Error al enviar');
-    formSug.reset();
-    await cargarSugerencias();
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (autorEl) autorEl.value = '';
+    if (tituloEl) tituloEl.value = '';
+    if (descEl) descEl.value = '';
+    await cargarItems();
+    setTab('enviadas');
   } catch (err) {
     console.error(err);
-    alert('No se pudo enviar. Intenta de nuevo.');
+  } finally {
+    btnEnviarEl.disabled = false;
   }
 });
 
-cargarSugerencias();
+setTab('enviar');
+cargarItems();
