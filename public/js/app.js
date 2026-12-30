@@ -1,4 +1,4 @@
-import { obtenerTemaInicial, aplicarTema } from "./theme.js";
+﻿import { obtenerTemaInicial, aplicarTema } from "./theme.js";
 import { notificar, confirmarAccion, editarBloqueModal } from "./notify.js";
 
 const estado = {
@@ -82,7 +82,7 @@ function formatearDuracionViva(isoInicio) {
 
 setInterval(() => {
   if (!estado.sesionAbierta) {
-    $("cronometroVivo").textContent = "Sin sesión activa";
+    $("cronometroVivo").textContent = "Sin sesiÃ³n activa";
     return;
   }
   $("cronometroVivo").textContent = `En curso ${formatearDuracionViva(estado.sesionAbierta.started_at)}`;
@@ -162,7 +162,7 @@ async function cargarProyectos() {
   if (!proyectos.length) {
     const opt = document.createElement("option");
     opt.value = "";
-    opt.textContent = "Sin proyectos aún";
+    opt.textContent = "Sin proyectos aÃºn";
     sel.appendChild(opt);
     sel.disabled = true;
     estado.slugActual = "";
@@ -193,7 +193,7 @@ function renderHistorialMetas() {
   for (const a of estado.historialMetas) {
     const div = document.createElement("div");
     div.className = "tarjeta";
-    div.innerHTML = `<div class="etiqueta">${(a.previous_minutes / 60).toFixed(2)} h → ${(a.new_minutes / 60).toFixed(2)} h · ${a.reason || "Ajuste"}</div>`;
+    div.innerHTML = `<div class="etiqueta">${(a.previous_minutes / 60).toFixed(2)} h â†’ ${(a.new_minutes / 60).toFixed(2)} h Â· ${a.reason || "Ajuste"}</div>`;
     cont.appendChild(div);
   }
 }
@@ -213,11 +213,11 @@ async function cargarTodo() {
   estado.historialMetas = d.historialAjustes || [];
   renderHistorialMetas();
 
-  $("subtituloProyecto").textContent = `${d.proyecto.name} — ${d.proyecto.description || "Sin descripción"}`;
+  $("subtituloProyecto").textContent = `${d.proyecto.name} â€” ${d.proyecto.description || "Sin descripciÃ³n"}`;
   renderMetricasCondicionales(d.resumen.horas);
   actualizarAlertaUmbral(d.resumen.porcentaje, d.resumen.horas);
   $("inputMetaHoras").value = d.resumen.horas.objetivo;
-  $("estadoMeta").textContent = `Periodo: ${d.periodo.period_type} (${d.periodo.start_date} a ${d.periodo.end_date}) — ${d.resumen.porcentaje}%`;
+  $("estadoMeta").textContent = `Periodo: ${d.periodo.period_type} (${d.periodo.start_date} a ${d.periodo.end_date}) â€” ${d.resumen.porcentaje}%`;
   $("avisoReclasificacion").classList.toggle("oculto", !d.resumen.extrasReclasificadasANormales);
   if (d.resumen.extrasReclasificadasANormales) {
     $("avisoReclasificacion").textContent = "Meta actualizada: las horas extras pasaron a normales con historial.";
@@ -280,7 +280,7 @@ async function cargarLogs(periodo = estado.ultimoPeriodo) {
   tb.querySelectorAll("[data-del-log]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const id = Number(btn.getAttribute("data-del-log"));
-      const ok = await confirmarAccion("¿Eliminar este bloque de tiempo?", "Eliminar");
+      const ok = await confirmarAccion("Â¿Eliminar este bloque de tiempo?", "Eliminar");
       if (!ok) return;
       const rDel = await fetch(`/api/projects/${estado.slugActual}/logs/${id}`, {
         method: "DELETE",
@@ -365,7 +365,7 @@ async function cargarSugerencias() {
       ${esRecibida ? `
         <div class="fila" style="margin-top:0.4rem;">
           <button class="btn btn-secundario" type="button" data-tpl="${s.id}" data-txt="Se integra dentro del periodo actual.">En periodo</button>
-          <button class="btn btn-secundario" type="button" data-tpl="${s.id}" data-txt="Requiere ajuste de horas o aprobación.">Ajuste</button>
+          <button class="btn btn-secundario" type="button" data-tpl="${s.id}" data-txt="Requiere ajuste de horas o aprobaciÃ³n.">Ajuste</button>
         </div>
         <div class="fila" style="margin-top:0.4rem;">
           <select class="campo" data-resp-status="${s.id}" style="max-width:190px;">
@@ -416,7 +416,7 @@ async function guardarMeta(horas, razon, aprobadoCliente) {
     body: JSON.stringify({
       mode: p.mode, month: p.month, week: p.week, from: p.from, to: p.to,
       target_hours: Number(horas),
-      reason: razon || "Edición de meta en base de datos",
+      reason: razon || "EdiciÃ³n de meta en base de datos",
       approved_by_client: Boolean(aprobadoCliente),
     }),
   });
@@ -520,16 +520,16 @@ $("btnIniciar").addEventListener("click", async () => {
   if (!estado.slugActual) return notificar("Primero crea o selecciona un proyecto.", "warn");
   const r = await fetch(`/api/projects/${estado.slugActual}/logs/start`, {
     method: "POST", headers: cabeceras(true),
-    body: JSON.stringify({ summary: $("logResumen").value.trim() || "Sesión", comment: $("logComentario").value.trim() }),
+    body: JSON.stringify({ summary: $("logResumen").value.trim() || "SesiÃ³n", comment: $("logComentario").value.trim() }),
   });
   const d = await r.json();
   if (!r.ok) return notificar(d.error || "No se pudo iniciar.", "err");
-  notificar("Sesión iniciada.");
+  notificar("SesiÃ³n iniciada.");
   await cargarTodo();
 });
 
 $("btnDetener").addEventListener("click", async () => {
-  if (!estado.slugActual || !estado.sesionAbierta) return notificar("No hay sesión abierta.", "warn");
+  if (!estado.slugActual || !estado.sesionAbierta) return notificar("No hay sesiÃ³n abierta.", "warn");
   const r = await fetch(`/api/projects/${estado.slugActual}/logs/${estado.sesionAbierta.id}/stop`, {
     method: "POST", headers: cabeceras(true),
     body: JSON.stringify({ summary: $("logResumen").value.trim() || undefined, comment: $("logComentario").value.trim() || undefined }),
@@ -537,7 +537,7 @@ $("btnDetener").addEventListener("click", async () => {
   const d = await r.json();
   if (!r.ok) return notificar(d.error || "No se pudo cerrar.", "err");
   estado.sesionAbierta = null;
-  notificar("Sesión finalizada.");
+  notificar("SesiÃ³n finalizada.");
   await cargarTodo();
 });
 
@@ -593,7 +593,7 @@ $("btnEnviarPropuesta").addEventListener("click", async () => {
   });
   const d = await r.json();
   if (!r.ok) {
-    notificar(d.error || "Quedó pendiente para reintentar.", "warn");
+    notificar(d.error || "QuedÃ³ pendiente para reintentar.", "warn");
     await cargarSugerencias();
     return;
   }

@@ -1,4 +1,4 @@
-import { Router } from "express";
+﻿import { Router } from "express";
 import { consultarFilas, ejecutarCambio } from "../db/client.js";
 import { verificarAccesoCliente } from "../middleware/clientAccess.js";
 import { verificarEjecutor } from "../middleware/adminAccess.js";
@@ -25,33 +25,57 @@ router.get("/:slug/suggestions", verificarAccesoCliente, async (req, res) => {
   }
 });
 
+// Cliente: SIEMPRE fuerza direction = 'client_to_executor'
 router.post("/:slug/suggestions", verificarAccesoCliente, async (req, res) => {
   try {
+    const { author_name = "Cliente", title, description } = req.body || {};
+
+    if (!title || !String(title).trim() || !description || !String(description).trim()) {
+      return res.status(400).json({ error: "Título y descripción son obligatorios." });
+    }
+
+    const ins = await ejecutarCambio(
+      `INSERT INTO suggestions (project_id, direction, delivery_status, author_name, title, description, status)
+       VALUES (?, 'client_to_executor', 'delivered', ?, ?, ?, 'pending')`,
+      [req.proyecto.id, String(author_name).trim(), String(title).trim(), String(description).trim()]
+    );
+
+    return res.status(201).json({
+      id: ins.ultimoId,
+      direction: "client_to_executor",
+      delivery_status: "delivered",
+      status: "pending",
+    });
+  } catch (error) {
+    console.error("Error creando sugerencia:", error);
+    return res.status(500).json({ error: "No se pudo enviar la sugerencia." });
+  }
+});
+
+// Ejecutor: SIEMPRE fuerza direction = 'executor_to_client'
+router.post("/:slug/suggestions/executor", verificarEjecutor, async (req, res) => {
+  try {
+    const proyectos = await consultarFilas("SELECT id FROM projects WHERE slug = ?", [req.params.slug]);
+    if (!proyectos.length) return res.status(404).json({ error: "Proyecto no encontrado." });
+
     const {
-      direction = "client_to_executor",
-      author_name = "Cliente",
+      author_name = "Ejecutor",
       title,
       description,
       simulate_delivery_failure = false,
     } = req.body || {};
 
-    if (!["client_to_executor", "executor_to_client"].includes(direction)) {
-      return res.status(400).json({ error: "Dirección de sugerencia inválida." });
-    }
     if (!title || !String(title).trim() || !description || !String(description).trim()) {
       return res.status(400).json({ error: "Título y descripción son obligatorios." });
     }
 
     const permitirSimulacion = process.env.DEV_PREVIEW !== "false";
-    const deliveryStatus =
-      direction === "executor_to_client" && permitirSimulacion && simulate_delivery_failure
-        ? "failed"
-        : "delivered";
+    const deliveryStatus = permitirSimulacion && simulate_delivery_failure ? "failed" : "delivered";
 
     const ins = await ejecutarCambio(
       `INSERT INTO suggestions (project_id, direction, delivery_status, author_name, title, description, status)
-       VALUES (?, ?, ?, ?, ?, ?, 'pending')`,
-      [req.proyecto.id, direction, deliveryStatus, String(author_name).trim(), String(title).trim(), String(description).trim()]
+       VALUES (?, 'executor_to_client', ?, ?, ?, ?, 'pending')`,
+      [proyectos[0].id, deliveryStatus, String(author_name).trim(), String(title).trim(), String(description).trim()]
     );
 
     if (deliveryStatus === "failed") {
@@ -62,10 +86,15 @@ router.post("/:slug/suggestions", verificarAccesoCliente, async (req, res) => {
       });
     }
 
-    return res.status(201).json({ id: ins.ultimoId, direction, delivery_status: deliveryStatus, status: "pending" });
+    return res.status(201).json({
+      id: ins.ultimoId,
+      direction: "executor_to_client",
+      delivery_status: deliveryStatus,
+      status: "pending",
+    });
   } catch (error) {
-    console.error("Error creando sugerencia:", error);
-    return res.status(500).json({ error: "No se pudo enviar la sugerencia." });
+    console.error("Error creando propuesta del ejecutor:", error);
+    return res.status(500).json({ error: "No se pudo enviar la propuesta." });
   }
 });
 
