@@ -8,8 +8,12 @@
   <link rel="stylesheet" href="/css/theme.css" />
 </head>
 <body>
-<div id="indicadorModo" style="background:#1e3a8a;color:#eff6ff;padding:0.45rem 1rem;font-size:0.8rem;font-weight:700;letter-spacing:0.05em;text-align:center;">
-  MODO: EJECUTOR · Administración y proyectos
+<div id="indicadorModo" style="background:#1e3a8a;color:#eff6ff;padding:0.55rem 1rem;font-size:0.82rem;font-weight:700;display:flex;gap:0.6rem;align-items:center;justify-content:center;flex-wrap:wrap;">
+  <span>MODO: EJECUTOR</span>
+  <input id="inputAdminTokenBar" type="password" placeholder="ADMIN_TOKEN" style="padding:0.25rem 0.5rem;border-radius:4px;border:1px solid #93c5fd;color:#0f172a;font-size:0.78rem;width:180px;">
+  <button id="btnGuardarAdminTokenBar" type="button" style="padding:0.25rem 0.6rem;border-radius:4px;border:0;background:#2563eb;color:#fff;cursor:pointer;font-size:0.78rem;">Activar sesión</button>
+  <button id="btnLimpiarAdminTokenBar" type="button" style="padding:0.25rem 0.6rem;border-radius:4px;border:1px solid #93c5fd;background:transparent;color:#eff6ff;cursor:pointer;font-size:0.78rem;">Salir</button>
+  <span id="estadoAdminTokenBar" style="font-weight:400;opacity:0.9;"></span>
 </div>
   <div class="contenedor">
     <header class="encabezado">
@@ -226,3 +230,4 @@
   <script type="module" src="/js/app.js"></script>
 </body>
 </html>
+

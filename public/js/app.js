@@ -611,3 +611,41 @@ actualizarCamposPeriodo();
 await cargarConfig();
 await cargarProyectos();
 await cargarTodo();
+
+
+// --- Sesión rápida de Ejecutor (ADMIN_TOKEN) ---
+(function initBarraAdmin() {
+  const input = document.getElementById("inputAdminTokenBar");
+  const btnGuardar = document.getElementById("btnGuardarAdminTokenBar");
+  const btnSalir = document.getElementById("btnLimpiarAdminTokenBar");
+  const lbl = document.getElementById("estadoAdminTokenBar");
+  if (!input || !btnGuardar || !btnSalir || !lbl) return;
+
+  const clave = "admin_token";
+  const actual = localStorage.getItem(clave) || "";
+  if (typeof estado === "object" && estado !== null && actual) {
+    estado.adminToken = actual;
+  }
+  lbl.textContent = actual ? "Sesión activa" : "Sin token";
+
+  btnGuardar.addEventListener("click", () => {
+    const val = input.value.trim();
+    if (!val) return;
+    localStorage.setItem(clave, val);
+    if (typeof estado === "object" && estado !== null) {
+      estado.adminToken = val;
+    }
+    input.value = "";
+    lbl.textContent = "Sesión activa";
+    location.reload();
+  });
+
+  btnSalir.addEventListener("click", () => {
+    localStorage.removeItem(clave);
+    if (typeof estado === "object" && estado !== null) {
+      estado.adminToken = "";
+    }
+    lbl.textContent = "Sin token";
+    location.reload();
+  });
+})();
