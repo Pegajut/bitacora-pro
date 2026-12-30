@@ -1,4 +1,4 @@
-import express from "express";
+﻿import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import path from "node:path";
@@ -18,6 +18,10 @@ const __dirname = path.dirname(__filename);
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "../public")));
+
+app.get("/api/health", (req, res) => {
+  return res.json({ ok: true, adminProtected: Boolean((process.env.ADMIN_TOKEN || "").trim()) });
+});
 
 app.get("/api/config", (req, res) => {
   const esLocal = ["127.0.0.1", "::1", "localhost"].includes(req.hostname);
