@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -100,25 +100,23 @@
       </div>
     </section>
 
-    <section class="tarjeta" style="margin-top: 1rem;">
-      <div class="fila" style="justify-content: space-between; margin-bottom: 0.75rem;">
-        <h2 style="margin: 0;">Sugerencias</h2>
-        <div class="fila">
-          <button id="tabRecibidasCliente" class="btn btn-secundario" type="button">Recibidas</button>
-          <button id="tabEnviadasCliente" class="btn btn-primario" type="button">Enviadas</button>
+    <section id="buzonCliente" class="tarjeta" style="margin-top: 1rem;">
+      <div id="tabsCliente" class="fila" style="gap: 0.5rem; margin-bottom: 0.9rem;">
+        <button id="tabEnviarCliente" class="btn btn-primario" type="button" data-tab="enviar">Enviar</button>
+        <button id="tabEnviadasCliente" class="btn btn-secundario" type="button" data-tab="enviadas">Enviadas</button>
+        <button id="tabRecibidasCliente" class="btn btn-secundario" type="button" data-tab="recibidas">Recibidas</button>
+      </div>
+
+      <div id="formNuevaEnviadaCliente" class="columna" style="gap: 0.65rem;">
+        <input id="autorCliente" type="text" class="campo" placeholder="Nombre" />
+        <input id="tituloSugCliente" type="text" class="campo" placeholder="Asunto" />
+        <textarea id="descSugCliente" class="campo" rows="3" placeholder="Mensaje"></textarea>
+        <div class="fila" style="justify-content: flex-end;">
+          <button id="btnEnviarSugCliente" class="btn btn-primario" type="button">Enviar</button>
         </div>
       </div>
 
-      <div id="formNuevaEnviadaCliente" class="columna" style="margin-bottom: 0.75rem;">
-        <div class="fila">
-          <input id="autorCliente" type="text" class="campo" placeholder="Nombre" />
-          <input id="tituloSugCliente" type="text" class="campo" placeholder="Asunto" />
-        </div>
-        <textarea id="descSugCliente" class="campo" rows="2" placeholder="Escribe tu sugerencia"></textarea>
-        <button id="btnEnviarSugCliente" class="btn btn-primario" type="button">Enviar</button>
-      </div>
-
-      <div id="listaSugCliente" class="columna"></div>
+      <div id="listaSugCliente" class="columna oculto" style="gap: 0.7rem;"></div>
     </section>
   </div>
 
