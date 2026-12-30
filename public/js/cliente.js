@@ -83,7 +83,7 @@ function renderLista() {
     .map((item) => {
       const fecha = item.created_at ? new Date(item.created_at).toLocaleDateString('es-CO') : '';
       const respuesta = String(item.response || '').trim();
-      const origen = tabActual === 'enviadas' ? 'Enviado' : 'Recibido';
+      const origen = tabActual === 'enviadas' ? 'Enviado por ti' : 'Recibido del ejecutor';
 
       return `
         <article class="sug-card">
