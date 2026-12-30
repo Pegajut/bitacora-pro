@@ -1,129 +1,59 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bitácora Pro</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="/css/theme.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal del Cliente · Bitácora Pro</title>
+  <link rel="stylesheet" href="/css/theme.css">
 </head>
 <body>
-<div id="indicadorModo" style="background:#065f46;color:#ecfdf5;padding:0.45rem 1rem;font-size:0.8rem;font-weight:700;letter-spacing:0.05em;text-align:center;">
-  MODO: CLIENTE · Solo envío y lectura de propuestas
-</div>
-  <div class="contenedor">
-    <header class="encabezado">
-      <div>
-        <span class="badge">Cliente</span>
-        <h1 id="tituloCliente" class="titulo" style="margin-top: 0.35rem;">Bitácora Pro</h1>
-        <p id="subtituloCliente" class="subtitulo">Cargando información del proyecto...</p>
-      </div>
-      <div class="controles-header">
-        <button id="btnTemaCliente" class="btn btn-secundario" type="button">Modo Claro</button>
-      </div>
-    </header>
-
-    <section id="bloqueTokenCliente" class="tarjeta oculto" style="margin-bottom: 1rem;">
-      <strong>Acceso protegido</strong>
-      <div class="fila" style="margin-top: 0.5rem;">
-        <input id="inputTokenPortal" type="password" class="campo" placeholder="Código de acceso" />
-        <button id="btnEntrarPortal" class="btn btn-primario" type="button">Ingresar</button>
-      </div>
-      <div id="errorTokenPortal" class="etiqueta texto-alerta" style="margin-top: 0.4rem;"></div>
-    </section>
-
-    <section class="tarjeta" style="margin-bottom: 1rem;">
-      <div class="fila" style="justify-content: space-between; align-items: flex-end;">
-        <div class="fila">
-          <div>
-            <label class="etiqueta" for="tipoPeriodoCliente">Periodo</label>
-            <select id="tipoPeriodoCliente" class="campo">
-              <option value="month">Mes</option>
-              <option value="week">Semana</option>
-              <option value="range">Rango de fechas</option>
-            </select>
-          </div>
-          <div id="wrapMesCliente">
-            <label class="etiqueta" for="mesCliente">Mes</label>
-            <input id="mesCliente" type="month" class="campo" />
-          </div>
-          <div id="wrapSemanaCliente" class="oculto">
-            <label class="etiqueta" for="semanaCliente">Semana</label>
-            <input id="semanaCliente" type="week" class="campo" />
-          </div>
-          <div id="wrapRangoCliente" class="oculto fila">
-            <div>
-              <label class="etiqueta" for="desdeCliente">Desde</label>
-              <input id="desdeCliente" type="date" class="campo" />
-            </div>
-            <div>
-              <label class="etiqueta" for="hastaCliente">Hasta</label>
-              <input id="hastaCliente" type="date" class="campo" />
-            </div>
-          </div>
-        </div>
-        <div id="estadoPeriodoCliente" class="etiqueta"></div>
-      </div>
-    </section>
-
-    <section class="grid-metricas">
-      <div id="cardMetaCliente" class="tarjeta">
-        <div class="etiqueta">Horas acordadas</div>
-        <div id="cMeta" class="valor-metrica">0 h</div>
-      </div>
-      <div id="cardTotalCliente" class="tarjeta">
-        <div class="etiqueta">Horas registradas</div>
-        <div id="cTotal" class="valor-metrica">0 h</div>
-      </div>
-      <div id="cardPendienteCliente" class="tarjeta">
-        <div class="etiqueta">Saldo pendiente</div>
-        <div id="cFaltan" class="valor-metrica texto-info">0 h</div>
-      </div>
-      <div id="cardExtrasCliente" class="tarjeta oculto">
-        <div class="etiqueta">Horas adicionales</div>
-        <div id="cExtras" class="valor-metrica texto-alerta">0 h</div>
-      </div>
-    </section>
-
-    <section class="tarjeta" style="margin-top: 1rem;">
-      <h2>Bitácora de avance</h2>
-      <div class="tabla-wrap">
-        <table class="tabla">
-          <thead>
-            <tr>
-              <th>Inicio</th>
-              <th>Fin</th>
-              <th>Duración</th>
-              <th>Actividad</th>
-              <th>Observación</th>
-            </tr>
-          </thead>
-          <tbody id="tablaCliente"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="buzonCliente" class="tarjeta" style="margin-top: 1rem;">
-      <div id="tabsCliente" class="fila" style="gap: 0.5rem; margin-bottom: 0.9rem;">
-        <button id="tabEnviarCliente" class="btn btn-primario" type="button" data-tab="enviar">Enviar</button>
-        <button id="tabEnviadasCliente" class="btn btn-secundario" type="button" data-tab="enviadas">Enviadas</button>
-        <button id="tabRecibidasCliente" class="btn btn-secundario" type="button" data-tab="recibidas">Recibidas</button>
-      </div>
-
-      <div id="formNuevaEnviadaCliente" class="columna" style="gap: 0.65rem;">
-        <input id="autorCliente" type="text" class="campo" placeholder="Nombre" />
-        <input id="tituloSugCliente" type="text" class="campo" placeholder="Asunto" />
-        <textarea id="descSugCliente" class="campo" rows="3" placeholder="Mensaje"></textarea>
-        <div class="fila" style="justify-content: flex-end;">
-          <button id="btnEnviarSugCliente" class="btn btn-primario" type="button">Enviar</button>
-        </div>
-      </div>
-
-      <div id="listaSugCliente" class="columna oculto" style="gap: 0.7rem;"></div>
-    </section>
+  <div id="indicadorModo" class="modo-banner modo-cliente">
+    <span>MODO: CLIENTE</span>
+    <span>Solo lectura de avances, envío de sugerencias y respuesta a comentarios</span>
   </div>
 
-  <script type="module" src="/js/cliente.js"></script>
+  <main class="contenedor">
+    <header class="cabecera">
+      <div>
+        <h1 id="tituloProyectoCliente">Portal del Cliente</h1>
+        <p id="descProyectoCliente" class="etiqueta"></p>
+      </div>
+      <button id="btnTemaCliente" type="button" class="btn-secundario">Tema</button>
+    </header>
+
+    <section class="tarjeta">
+      <div class="resumen-grid" id="resumenCliente">
+        <div><span>Meta</span><strong id="metaCliente">0 h</strong></div>
+        <div><span>Trabajado</span><strong id="trabajadoCliente">0 h</strong></div>
+        <div><span>Restante</span><strong id="restanteCliente">0 h</strong></div>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <div id="tabsCliente" class="tabs-fila">
+        <button type="button" data-tab="enviar" class="btn-primario">Enviar</button>
+        <button type="button" data-tab="enviadas" class="btn-secundario">Enviadas</button>
+        <button type="button" data-tab="recibidas" class="btn-secundario">Recibidas</button>
+      </div>
+
+      <form id="formNuevaEnviadaCliente" class="formulario">
+        <label for="autorCliente">Tu nombre</label>
+        <input id="autorCliente" type="text" placeholder="Cliente">
+
+        <label for="tituloSugCliente">Asunto</label>
+        <input id="tituloSugCliente" type="text" placeholder="Ej. Ajuste en el módulo de reportes" required>
+
+        <label for="descSugCliente">Mensaje para el ejecutor</label>
+        <textarea id="descSugCliente" rows="4" placeholder="Escribe tu sugerencia o solicitud..." required></textarea>
+
+        <button id="btnEnviarSugCliente" type="button" class="btn-primario">Enviar sugerencia</button>
+      </form>
+
+      <div id="listaSugCliente" class="lista-sug oculto"></div>
+    </section>
+  </main>
+
+  <script src="/js/theme.js"></script>
+  <script src="/js/cliente.js"></script>
 </body>
 </html>
-
